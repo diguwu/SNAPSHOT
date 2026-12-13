@@ -1,0 +1,16 @@
+{
+  "name": "snapshot-photo-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SNAPSHOT Full-Stack Photo Gallery (React client + Node/Express/MongoDB Atlas server)",
+  "scripts": {
+    "client": "npm --prefix client start",
+    "server": "npm --prefix server run dev",
+    "server:prod": "npm --prefix server start",
+    "build": "npm --prefix client run build",
+    "test:client": "npm --prefix client test -- --watchAll=false",
+    "test:server": "npm --prefix server test",
+    "seed": "npm --prefix server run seed",
+    "install:all": "npm --prefix client install && npm --prefix server install"
+  }
+}
