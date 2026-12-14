@@ -1,20 +1,34 @@
 # 📸 SNAPSHOT — Interactive Full-Stack Photo Gallery
 
-A modern, full-stack **Photo Gallery & Visual Archive** built with **React (Create React App)**, **Node.js / Express**, and **MongoDB Atlas**. Users can explore curated photography across **Nature**, **Architecture**, **Street**, **Portrait**, and **Minimal** studies, while Administrators manage the archive through a dedicated **Admin Dashboard** and **Upload Studio**.
+A modern, full-stack **Photo Gallery & Visual Archive** built with **React (Create React App)**, **Node.js / Express**, and **MongoDB Atlas**. Users can explore curated photography across **Nature**, **Architecture**, **Street**, **Portrait**, and **Minimal** studies, manage real-time personal favorites, and download images in multiple formats, while Administrators manage the archive through a dedicated **Admin Dashboard** and **Upload Studio**.
 
----
-
-## ✨ Key Features
+## ✨ Description & Key Features
 
 - **Pre-Load Dual-Role Access Portal:** Split-screen entrance featuring an interactive auto-advancing **Featured Photo Showcase** on the left and switchable **User Login** (with new user registration) & **Admin Login** tabs on the right (`POST /api/auth/login`, `POST /api/auth/register`), backed by HMAC-SHA256 signed tokens and `scrypt` password hashing.
 - **Curated Interactive Gallery:** Instant search by title, photographer, location, or tag; category filtering; sorting (*Featured*, *Most Liked*, *Newest*, *Title A–Z*); **Relaxed / Compact** grid density switching; and an accessible **Lightbox Slideshow** (`←` / `→` / `Esc` keyboard support).
-- **Real-Time Per-User Favorites & Multi-Format Downloads:** Each user starts with zero favorites and maintains their own persisted shortlist in MongoDB Atlas (`PATCH /api/photos/:id/favorite`, `DELETE /api/auth/favorites`), alongside multi-resolution downloads (*Web 960×720*, *HD Print 1920×1440*, *Square 900×900*, and offline *Vector Poster SVG*) with download tracking (`POST /api/photos/:id/download`).
+- **Real-Time Per-User Favorites & Multi-Format Downloads:** Every user starts with zero favorites and maintains their own persisted shortlist in MongoDB Atlas (`PATCH /api/photos/:id/favorite`, `DELETE /api/auth/favorites`), alongside multi-resolution downloads (*Web 960×720*, *HD Print 1920×1440*, *Square 900×900*, and offline *Vector Poster SVG*) with download tracking (`POST /api/photos/:id/download`).
 - **Dynamic Dark & Light Themes:** Warm alabaster and terracotta light palette paired with an obsidian dark theme via a one-click **Sun / Moon** theme toggle (`☀️` / `🌙`) persisted in `localStorage`.
 - **Dedicated Admin Dashboard (`/admin`):**
   - 4 live KPI stat cards (*Total Gallery Photos*, *Our Users*, *Collections*, *Our Photographers*).
-  - **Our Users Modal:** Lists registered portal users with email and role.
-  - **Collections & Photographers Modals:** Category and photographer breakdowns with one-click table filtering.
+  - **Our Users, Collections & Photographers Modals:** Inspect portal users, category counts, and contributing photographers with one-click table filtering.
   - **Manage Photographs:** **Table / Cards** views with search, category filter, sort, split **View** Lightbox modal, **Edit Photograph** modal (`PATCH /api/photos/:id`), **Delete** (`DELETE /api/photos/:id`), and **+ Add New Photo** (`/add` with real-time **Live Card Preview**).
+
+---
+
+## 🛠️ Tech Stack
+
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS_Modules_%26_Tokens-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express_4-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Jest](https://img.shields.io/badge/Jest_%26_Testing_Library-C21325?style=for-the-badge&logo=jest&logoColor=white)
+
+- **Frontend:** React 19 (Create React App), React Router DOM v6, CSS Custom Properties (Light & Dark Themes), CSS Modules, Inline Dynamic Styles
+- **Backend:** Node.js, Express 4, Mongoose 8, Node `crypto` (`scrypt` + HMAC-SHA256), CORS, Dotenv
+- **Database:** MongoDB Atlas
+- **Testing:** Jest, React Testing Library, Node Built-in Test Runner (`node --test`)
 
 ---
 
@@ -45,6 +59,55 @@ A modern, full-stack **Photo Gallery & Visual Archive** built with **React (Crea
 
 ---
 
+## 🚀 How to Use the App (Frontend & Backend Commands)
+
+### 1. Configure Environment (`server/.env`)
+Copy `server/.env.example` to `server/.env` and add your MongoDB Atlas connection string:
+
+```env
+PORT=5000
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/snapshot_gallery?retryWrites=true&w=majority&appName=Cluster0
+CLIENT_ORIGIN=http://localhost:3000
+AUTO_SEED=true
+AUTH_SECRET=your_random_auth_secret
+ADMIN_EMAIL=admin@snapshot.dev
+ADMIN_PASSWORD=admin123
+DEMO_USER_EMAIL=user@snapshot.dev
+DEMO_USER_PASSWORD=user123
+```
+
+### 2. Install Dependencies
+From the root `SNAPSHOT/` directory:
+```powershell
+npm run install:all
+```
+
+### 3. Run Backend & Frontend
+Open two terminals inside `SNAPSHOT/`:
+
+- **Start Backend (`server/`):**
+  ```powershell
+  npm run server
+  ```
+  > Runs Express on `http://localhost:5000`, connects to MongoDB Atlas, and auto-seeds 12 starter photographs if the collection is empty.
+
+- **Start Frontend (`client/`):**
+  ```powershell
+  npm run client
+  ```
+  > Opens React on `http://localhost:3000` (proxies `/api/*` requests to `http://localhost:5000`).
+
+### 4. Additional Commands & Tests
+| Command | Description |
+| :--- | :--- |
+| `npm run server:prod` | Run Express server with `node` instead of `nodemon` |
+| `npm run seed` | Seed MongoDB Atlas with the 12 starter photographs |
+| `npm run test:server` | Run Express backend API tests (`server/tests/photos.test.js`) |
+| `npm run test:client` | Run React frontend unit tests (`client/src/App.test.js`) |
+| `npm run build` | Build production React bundle into `client/build` |
+
+---
+
 ## 🗂️ Project Structure
 
 ```text
@@ -61,7 +124,7 @@ SNAPSHOT/
 │       ├── App.jsx                 # Routing, role-based access, theme & API sync
 │       ├── main.jsx                # ReactDOM root mount
 │       ├── index.js                # CRA entry loader -> main.jsx
-│       └── App.test.js             # Frontend unit & integration tests (7 tests)
+│       └── App.test.js             # Frontend unit & integration tests (8 tests)
 ├── server/                         # Node.js + Express + Mongoose backend
 │   ├── src/
 │   │   ├── config/db.js            # MongoDB Atlas connection helper
@@ -77,18 +140,10 @@ SNAPSHOT/
 │   ├── tests/photos.test.js        # Backend Node test runner suite (3 tests)
 │   └── .env.example                # Environment variable template
 ├── docs/screenshots/               # App screenshots for documentation
+├── LICENSE                         # MIT License
 ├── package.json                    # Root scripts (npm run client, npm run server)
 └── README.md
 ```
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend:** React 19, React Router DOM v6, CSS Custom Properties (Light & Dark Themes), CSS Modules, Inline Dynamic Styles
-- **Backend:** Node.js, Express 4, Mongoose 8, Node `crypto` (`scrypt` + HMAC-SHA256), CORS, Dotenv
-- **Database:** MongoDB Atlas
-- **Testing:** Jest, React Testing Library, Node Built-in Test Runner (`node --test`)
 
 ---
 
@@ -113,50 +168,7 @@ SNAPSHOT/
 
 ---
 
-## 🚀 Setup & Running Locally
+## 👤 Author & License
 
-### 1. Configure Environment (`server/.env`)
-Copy `server/.env.example` to `server/.env` and add your MongoDB Atlas connection string:
-
-```env
-PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/snapshot_gallery?retryWrites=true&w=majority&appName=Cluster0
-CLIENT_ORIGIN=http://localhost:3000
-AUTO_SEED=true
-AUTH_SECRET=your_random_auth_secret
-ADMIN_EMAIL=admin@snapshot.dev
-ADMIN_PASSWORD=admin123
-DEMO_USER_EMAIL=user@snapshot.dev
-DEMO_USER_PASSWORD=user123
-```
-
-### 2. Install Dependencies
-```powershell
-npm run install:all
-```
-
-### 3. Run Backend & Frontend (from root `SNAPSHOT/`)
-- **Start Backend (`server/`):**
-  ```powershell
-  npm run server
-  ```
-  > Runs on `http://localhost:5000` and automatically seeds 12 starter photographs into MongoDB Atlas if the collection is empty.
-
-- **Start Frontend (`client/`):**
-  ```powershell
-  npm run client
-  ```
-  > Opens `http://localhost:3000` (proxies `/api/*` requests to `http://localhost:5000`).
-
----
-
-## 🧪 Running Tests
-
-- **Backend tests (`server/`):**
-  ```powershell
-  npm run test:server
-  ```
-- **Frontend tests (`client/`):**
-  ```powershell
-  npm run test:client
-  ```
+- **Author:** **diguwu** (`digbijoyat2005@gmail.com`)
+- **License:** [MIT License](LICENSE)
